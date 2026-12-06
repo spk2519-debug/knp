@@ -52,6 +52,7 @@
     .service-card:hover{transform:translateY(-6px);box-shadow:0 18px 38px #0d2c5020}
     .service-icon{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:#e7f5ff;color:#0876b9;font-size:26px;margin-bottom:18px}
     .service-card h3{font-size:21px;margin:0 0 8px;color:var(--navy)}.service-card p{font-size:14px;color:var(--muted);margin:0}
+    .service-link{display:inline-flex;margin-top:14px;color:#0876b9;font-size:14px;font-weight:700}.service-link:hover{color:#f47721;text-decoration:underline}
     .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .work{min-height:220px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,#0b2d54,#0c8ac0);display:flex;align-items:end;padding:22px;color:#fff}
     .work:nth-child(2){background:linear-gradient(135deg,#392d17,#ed9b1d)}.work:nth-child(3){background:linear-gradient(135deg,#173a35,#22a58a)}
@@ -62,6 +63,9 @@
     .live .section-head h2{color:white}.live .section-head p{color:#c2d6ed}
     .live-panel{max-width:850px;margin:auto;border:1px solid #ffffff35;background:#ffffff0c;border-radius:22px;padding:34px;text-align:center}
     .live-screen{aspect-ratio:16/9;background:linear-gradient(135deg,#0b2748,#061226);border:1px solid #ffffff30;border-radius:15px;display:grid;place-items:center;margin-bottom:22px}
+    .live-screen{position:relative;overflow:hidden}
+    .live-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px}
+
     .play{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:#ff2929;color:#fff;font-size:30px;box-shadow:0 0 0 12px #ff292922}
     .live-panel h3{font-size:25px;margin:0 0 8px}.live-panel p{color:#c3d6ec;margin:0 0 20px}
     .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
@@ -156,7 +160,15 @@
 
     <section class="live" id="live">
       <div class="container"><div class="section-head"><span class="tag">WATCH • SHARE • EXPERIENCE</span><h2>รับชมการถ่ายทอดสด</h2><p>ติดตามรายการถ่ายทอดสดและวิดีโอผลงานผ่านช่อง KNP LIVE</p></div>
-        <div class="live-panel"><div class="live-screen"><div class="play">▶</div></div><h3>KNP LIVE STREAM</h3><p>รับชมวิดีโอและรายการถ่ายทอดสดได้ที่ช่อง YouTube ของเรา</p><a class="btn" href="https://www.youtube.com/@knutmedia" target="_blank" rel="noopener">เข้าสู่ช่อง YouTube</a></div>
+        <div class="live-panel"><div class="live-screen">
+            <iframe
+              src="https://www.youtube.com/embed/VVlvrCmYXik?si=JczVr9-vbo0mP_Kj"
+              title="KNP LIVE STREAM - YouTube video player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div><h3>KNP LIVE STREAM</h3><p>รับชมวิดีโอและรายการถ่ายทอดสดได้ที่ช่อง YouTube ของเรา</p><a class="btn" href="https://www.youtube.com/@knutmedia" target="_blank" rel="noopener">เข้าสู่ช่อง YouTube</a></div>
       </div>
     </section>
 
