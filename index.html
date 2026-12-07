@@ -176,7 +176,7 @@
         <div class="section-head">
           <span class="tag">OUR PORTFOLIO</span>
           <h2>ผลงานและโปรเจกต์</h2>
-          <p>รวมภาพถ่ายและวิดีโอผลงานของ KNP LIVE คลิกที่ผลงานเพื่อเปิดชมขนาดใหญ่</p>
+          <p>รวมวิดีโอผลงาน KNP LIVE ทั้ง 6 หมวด คลิกที่ภาพปกเพื่อรับชมวิดีโอ</p>
         </div>
         <div class="portfolio-grid" id="portfolioGrid" aria-label="แกลเลอรีผลงาน KNP LIVE"></div>
       </div>
@@ -238,12 +238,12 @@
     // เปลี่ยน poster เป็นไฟล์ภาพจริงในโฟลเดอร์ assets ได้
     // type: "image" = เปิดภาพใน Lightbox, type: "video" = เล่น YouTube ใน Lightbox
     const portfolioItems = [
-      {type:"image", title:"ถ่ายทอดสดกีฬา", description:"การแข่งขันฟุตบอลและกิจกรรมกีฬา", poster:"assets/portfolio-sport.svg", src:"assets/portfolio-sport.svg"},
-      {type:"image", title:"งานกิจกรรมและพิธีการ", description:"ภาพบรรยากาศและไฮไลต์กิจกรรม", poster:"assets/portfolio-event.svg", src:"assets/portfolio-event.svg"},
-      {type:"video", title:"วิดีโอประชาสัมพันธ์", description:"สปอตแนะนำและเรื่องราวชุมชน", poster:"assets/portfolio-video.svg", videoId:"2t3fvC4Cf9c"},
-      {type:"image", title:"กราฟิกและโปสเตอร์", description:"งานออกแบบเพื่อการสื่อสาร", poster:"assets/portfolio-graphic.svg", src:"assets/portfolio-graphic.svg"},
-      {type:"image", title:"สื่อการเรียนรู้", description:"สื่อดิจิทัลและนวัตกรรมการศึกษา", poster:"assets/portfolio-learning.svg", src:"assets/portfolio-learning.svg"},
-      {type:"image", title:"ภาพมุมสูงและเบื้องหลัง", description:"บันทึกภาพด้วยมุมมองสร้างสรรค์", poster:"assets/portfolio-drone.svg", src:"assets/portfolio-drone.svg"}
+      {"type": "video", "title": "ถ่ายทอดสดกีฬา", "description": "การแข่งขันฟุตบอลและกิจกรรมกีฬา", "videoId": "BN-H_ToaXsI"},
+      {"type": "video", "title": "งานกิจกรรมและพิธีการ", "description": "ภาพบรรยากาศและไฮไลต์กิจกรรม", "videoId": "337eGFpePRI"},
+      {"type": "video", "title": "วิดีโอประชาสัมพันธ์", "description": "สปอตแนะนำและเรื่องราวชุมชน", "videoId": "2t3fvC4Cf9c"},
+      {"type": "video", "title": "กราฟิกและโปสเตอร์", "description": "ผลงานออกแบบและสื่อประชาสัมพันธ์", "videoId": "9oQ9KZlzr80"},
+      {"type": "video", "title": "สื่อการเรียนรู้", "description": "สื่อดิจิทัลและนวัตกรรมการศึกษา", "videoId": "WBkbWjvrpmE"},
+      {"type": "video", "title": "ภาพมุมสูงและเบื้องหลัง", "description": "บันทึกภาพมุมสูงและเบื้องหลังการผลิต", "videoId": "R2VGqe4Ylb8"}
     ];
 
     const portfolioGrid = document.getElementById("portfolioGrid");
@@ -258,7 +258,7 @@
       card.className = "portfolio-card";
       card.setAttribute("aria-label", "เปิดชม " + item.title);
       card.innerHTML = `
-        <img src="${item.poster}" alt="${item.title}" loading="lazy">
+        <img src="https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg" alt="ภาพปกวิดีโอ ${item.title}" loading="lazy">
         ${item.type === "video" ? '<span class="portfolio-play" aria-hidden="true">▶</span>' : ""}
         <span class="portfolio-card-content">
           <span class="portfolio-kind">${item.type === "video" ? "▶ วิดีโอ" : "▧ ภาพถ่าย / ผลงาน"}</span>
