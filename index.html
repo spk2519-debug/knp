@@ -72,6 +72,31 @@
     .about-badge{background:linear-gradient(145deg,#ffcf3e,#f47a23);border-radius:22px;padding:34px;text-align:center;color:#17243a;box-shadow:0 16px 35px #d68b2730}
     .about-badge strong{display:block;font:800 54px 'Kanit';line-height:1}.about-badge span{font-weight:700}
     .about-copy h2{font-size:34px;color:var(--navy);margin:8px 0 14px}.about-copy p{color:var(--muted)}
+
+    /* ===== MIXED PORTFOLIO GALLERY ===== */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .portfolio-card{position:relative;display:block;width:100%;min-height:220px;padding:0;overflow:hidden;border:0;border-radius:18px;background:#071a35;text-align:left;cursor:pointer;isolation:isolate;box-shadow:0 8px 24px #09274718}
+    .portfolio-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+    .portfolio-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,14,29,0) 22%,rgba(3,14,29,.88) 100%);z-index:1}
+    .portfolio-card:hover img{transform:scale(1.07)}
+    .portfolio-card:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
+    .portfolio-card-content{position:absolute;z-index:2;left:20px;right:18px;bottom:17px;color:#fff}
+    .portfolio-card-content h3{font-size:20px;margin:7px 0 3px;color:#fff}
+    .portfolio-card-content p{font-size:13px;margin:0;color:#e6f0fb}
+    .portfolio-kind{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#071a35c9;color:#fff;font-size:11px;font-weight:600;backdrop-filter:blur(6px)}
+    .portfolio-play{position:absolute;z-index:2;left:50%;top:43%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#ff2929;color:#fff;font-size:23px;box-shadow:0 0 0 10px #ff292933;transition:transform .2s}
+    .portfolio-card:hover .portfolio-play{transform:translate(-50%,-50%) scale(1.1)}
+    .portfolio-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px}
+    .portfolio-modal.is-open{display:flex}
+    .portfolio-modal-backdrop{position:absolute;inset:0;background:rgba(1,9,20,.88);backdrop-filter:blur(7px)}
+    .portfolio-modal-dialog{position:relative;z-index:1;width:min(100%,1000px);max-height:92vh;overflow:auto;background:#071a35;border:1px solid #ffffff30;border-radius:18px;box-shadow:0 25px 80px #0009}
+    .portfolio-modal-close{position:absolute;z-index:5;right:12px;top:12px;width:42px;height:42px;border:1px solid #ffffff70;border-radius:50%;background:#06152ddd;color:#fff;font-size:29px;line-height:1;cursor:pointer}
+    .portfolio-modal-media{width:100%;aspect-ratio:16/9;background:#020b17;display:grid;place-items:center}
+    .portfolio-modal-media img,.portfolio-modal-media iframe{display:block;width:100%;height:100%;object-fit:contain;border:0}
+    .portfolio-modal-caption{padding:17px 22px 20px;color:#fff}
+    .portfolio-modal-caption h3{margin:0 0 5px;font-size:22px}
+    .portfolio-modal-caption p{margin:0;color:#c7d8eb;font-size:14px}
+
     .contact{background:var(--paper)}
     .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .contact-item{background:white;border:1px solid #e6edf5;border-radius:16px;padding:22px;text-align:center}
@@ -87,7 +112,8 @@
       nav{display:none;position:absolute;top:65px;left:0;right:0;background:#071a35;padding:18px 5%;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #ffffff20}
       nav.open{display:flex}nav a{padding:10px 4px;border-bottom:1px solid #ffffff12}.nav-cta{margin-top:12px}
       .hero{padding:16px 0 45px}.banner-frame{border-width:2px;border-radius:12px}.hero-copy{padding-top:24px}
-      section{padding:58px 0}.cards,.portfolio-grid,.contact-grid{grid-template-columns:1fr}.feature-list{grid-template-columns:1fr 1fr}
+      section{padding:58px 0}.cards,.portfolio-grid,.contact-grid{grid-template-columns:1fr}
+      .portfolio-modal{padding:10px}.portfolio-modal-dialog{border-radius:12px}.feature-list{grid-template-columns:1fr 1fr}
       .live-panel{padding:18px}.intro-copy h2,.about-copy h2{font-size:29px}
     }
   </style>
@@ -146,23 +172,34 @@
     </section>
 
     <section id="portfolio">
-      <div class="container"><div class="section-head"><span class="tag">OUR PORTFOLIO</span><h2>ผลงานและโปรเจกต์</h2><p>ตัวอย่างหมวดหมู่ผลงานของ KNP LIVE สามารถเปลี่ยนเป็นภาพถ่ายและวิดีโอจริงได้</p></div>
-        <div class="portfolio-grid">
-          <article class="work"><div class="work-content"><div class="work-icon">⚽</div><h3>ถ่ายทอดสดกีฬา</h3><p>การแข่งขันฟุตบอลและกิจกรรมกีฬา</p></div></article>
-          <article class="work"><div class="work-content"><div class="work-icon">🎉</div><h3>งานกิจกรรมและพิธีการ</h3><p>ภาพบรรยากาศและไฮไลต์กิจกรรม</p></div></article>
-          <article class="work"><div class="work-content"><div class="work-icon">🎬</div><h3>วิดีโอประชาสัมพันธ์</h3><p>สปอตแนะนำและเรื่องราวชุมชน</p></div></article>
-          <article class="work"><div class="work-content"><div class="work-icon">🖼️</div><h3>กราฟิกและโปสเตอร์</h3><p>งานออกแบบเพื่อการสื่อสาร</p></div></article>
-          <article class="work"><div class="work-content"><div class="work-icon">📚</div><h3>สื่อการเรียนรู้</h3><p>สื่อดิจิทัลและนวัตกรรมการศึกษา</p></div></article>
-          <article class="work"><div class="work-content"><div class="work-icon">🚁</div><h3>ภาพมุมสูงและเบื้องหลัง</h3><p>บันทึกภาพด้วยมุมมองสร้างสรรค์</p></div></article>
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">OUR PORTFOLIO</span>
+          <h2>ผลงานและโปรเจกต์</h2>
+          <p>รวมภาพถ่ายและวิดีโอผลงานของ KNP LIVE คลิกที่ผลงานเพื่อเปิดชมขนาดใหญ่</p>
         </div>
+        <div class="portfolio-grid" id="portfolioGrid" aria-label="แกลเลอรีผลงาน KNP LIVE"></div>
       </div>
     </section>
+
+    <!-- หน้าต่าง Lightbox สำหรับแสดงภาพหรือเล่นวิดีโอ -->
+    <div class="portfolio-modal" id="portfolioModal" aria-hidden="true">
+      <div class="portfolio-modal-backdrop" data-close-modal></div>
+      <div class="portfolio-modal-dialog" role="dialog" aria-modal="true" aria-label="แสดงผลงาน">
+        <button class="portfolio-modal-close" type="button" aria-label="ปิดหน้าต่าง" data-close-modal>×</button>
+        <div class="portfolio-modal-media" id="portfolioModalMedia"></div>
+        <div class="portfolio-modal-caption">
+          <h3 id="portfolioModalTitle"></h3>
+          <p id="portfolioModalDescription"></p>
+        </div>
+      </div>
+    </div>
 
     <section class="live" id="live">
       <div class="container"><div class="section-head"><span class="tag">WATCH • SHARE • EXPERIENCE</span><h2>รับชมการถ่ายทอดสด</h2><p>ติดตามรายการถ่ายทอดสดและวิดีโอผลงานผ่านช่อง KNP LIVE</p></div>
         <div class="live-panel"><div class="live-screen">
             <iframe
-              src="https://www.youtube.com/embed/VVlvrCmYXik?si=JczVr9-vbo0mP_Kj"
+              src="https://www.youtube.com/embed/QPngjb_xbq4?si=OiagBa7nmfRImLoh"
               title="KNP LIVE STREAM - YouTube video player"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
@@ -196,7 +233,85 @@
     const nav=document.getElementById('mainNav');
     menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰';});
     nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
-    document.getElementById('year').textContent=new Date().getFullYear();
+
+    // ===== MIXED PORTFOLIO DATA =====
+    // เปลี่ยน poster เป็นไฟล์ภาพจริงในโฟลเดอร์ assets ได้
+    // type: "image" = เปิดภาพใน Lightbox, type: "video" = เล่น YouTube ใน Lightbox
+    const portfolioItems = [
+      {type:"image", title:"ถ่ายทอดสดกีฬา", description:"การแข่งขันฟุตบอลและกิจกรรมกีฬา", poster:"assets/portfolio-sport.svg", src:"assets/portfolio-sport.svg"},
+      {type:"image", title:"งานกิจกรรมและพิธีการ", description:"ภาพบรรยากาศและไฮไลต์กิจกรรม", poster:"assets/portfolio-event.svg", src:"assets/portfolio-event.svg"},
+      {type:"video", title:"วิดีโอประชาสัมพันธ์", description:"สปอตแนะนำและเรื่องราวชุมชน", poster:"assets/portfolio-video.svg", videoId:"2t3fvC4Cf9c"},
+      {type:"image", title:"กราฟิกและโปสเตอร์", description:"งานออกแบบเพื่อการสื่อสาร", poster:"assets/portfolio-graphic.svg", src:"assets/portfolio-graphic.svg"},
+      {type:"image", title:"สื่อการเรียนรู้", description:"สื่อดิจิทัลและนวัตกรรมการศึกษา", poster:"assets/portfolio-learning.svg", src:"assets/portfolio-learning.svg"},
+      {type:"image", title:"ภาพมุมสูงและเบื้องหลัง", description:"บันทึกภาพด้วยมุมมองสร้างสรรค์", poster:"assets/portfolio-drone.svg", src:"assets/portfolio-drone.svg"}
+    ];
+
+    const portfolioGrid = document.getElementById("portfolioGrid");
+    const portfolioModal = document.getElementById("portfolioModal");
+    const portfolioModalMedia = document.getElementById("portfolioModalMedia");
+    const portfolioModalTitle = document.getElementById("portfolioModalTitle");
+    const portfolioModalDescription = document.getElementById("portfolioModalDescription");
+
+    portfolioItems.forEach((item, index) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "portfolio-card";
+      card.setAttribute("aria-label", "เปิดชม " + item.title);
+      card.innerHTML = `
+        <img src="${item.poster}" alt="${item.title}" loading="lazy">
+        ${item.type === "video" ? '<span class="portfolio-play" aria-hidden="true">▶</span>' : ""}
+        <span class="portfolio-card-content">
+          <span class="portfolio-kind">${item.type === "video" ? "▶ วิดีโอ" : "▧ ภาพถ่าย / ผลงาน"}</span>
+          <h3>${item.title}</h3>
+          <p>${item.description}</p>
+        </span>`;
+      card.addEventListener("click", () => openPortfolioItem(index));
+      portfolioGrid.appendChild(card);
+    });
+
+    function openPortfolioItem(index) {
+      const item = portfolioItems[index];
+      portfolioModalTitle.textContent = item.title;
+      portfolioModalDescription.textContent = item.description;
+      portfolioModalMedia.replaceChildren();
+
+      if (item.type === "video") {
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube.com/embed/${item.videoId}?autoplay=1&rel=0`;
+        iframe.title = item.title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        portfolioModalMedia.appendChild(iframe);
+      } else {
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.title;
+        portfolioModalMedia.appendChild(img);
+      }
+
+      portfolioModal.classList.add("is-open");
+      portfolioModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePortfolioModal() {
+      portfolioModal.classList.remove("is-open");
+      portfolioModal.setAttribute("aria-hidden", "true");
+      portfolioModalMedia.replaceChildren(); // หยุดวิดีโอเมื่อปิดหน้าต่าง
+      document.body.style.overflow = "";
+    }
+
+    portfolioModal.querySelectorAll("[data-close-modal]").forEach(el =>
+      el.addEventListener("click", closePortfolioModal)
+    );
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && portfolioModal.classList.contains("is-open")) {
+        closePortfolioModal();
+      }
+    });
+
+        document.getElementById('year').textContent=new Date().getFullYear();
   </script>
 </body>
 </html>
