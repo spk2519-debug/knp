@@ -97,6 +97,51 @@
     .portfolio-modal-caption h3{margin:0 0 5px;font-size:22px}
     .portfolio-modal-caption p{margin:0;color:#c7d8eb;font-size:14px}
 
+
+    /* Professional service cards */
+    .service-pro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .service-card-pro{background:#fff;border:1px solid #e3ebf4;border-radius:20px;overflow:hidden;box-shadow:0 9px 30px #102d4c0c;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+    .service-card-pro:hover{transform:translateY(-6px);box-shadow:0 18px 42px #102d4c1a}
+    .service-card-visual{height:185px;position:relative;overflow:hidden;background:#0b2b4c}
+    .service-card-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06172c00 35%,#06172c99 100%)}
+    .service-card-visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+    .service-card-pro:hover .service-card-visual img{transform:scale(1.06)}
+    .service-card-icon{position:absolute;z-index:1;left:16px;bottom:15px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#ffffffed;font-size:25px;box-shadow:0 5px 18px #0002}
+    .service-number{position:absolute;z-index:1;right:16px;top:14px;color:#fff;font:700 13px 'Kanit';background:#06172c99;border:1px solid #ffffff55;padding:5px 10px;border-radius:99px}
+    .service-card-body{padding:21px;display:flex;flex-direction:column;flex:1}
+    .service-card-body h3{font-size:20px;color:var(--navy);margin:0 0 8px}
+    .service-card-body p{font-size:13.5px;line-height:1.75;color:var(--muted);margin:0;min-height:70px}
+    .service-tags{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 18px}
+    .service-tag{font-size:10.5px;font-weight:600;color:#245477;background:#edf5fc;border:1px solid #e1edf7;border-radius:99px;padding:4px 9px}
+    .service-card-actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+    .service-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:39px;padding:9px 12px;border-radius:10px;font:600 12px 'Prompt',sans-serif;cursor:pointer;text-decoration:none;transition:.2s}
+    .service-action:hover{transform:translateY(-2px)}
+    .service-action-primary{background:linear-gradient(110deg,var(--gold),#ff9d24);color:#15243a;border:1px solid transparent}
+    .service-action-outline{background:#fff;color:#075c98;border:1px solid #cfe0ef}
+    .service-action-outline:hover{background:#f0f7fd}
+    .service-cta-band{margin-top:30px;padding:25px 28px;border-radius:18px;background:linear-gradient(115deg,#082344,#0c568b);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 14px 35px #0a31531f}
+    .service-cta-kicker{font-size:11px;letter-spacing:1.8px;color:#ffd15a;font-weight:700}
+    .service-cta-band h3{font-size:23px;margin:5px 0;color:#fff}
+    .service-cta-band p{font-size:13px;color:#d2e5f7;margin:0}
+    .service-cta-button{white-space:nowrap;padding:13px 18px}
+    /* Quotation modal */
+    .quote-modal{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;padding:18px}
+    .quote-modal.is-open{display:flex}
+    .quote-backdrop{position:absolute;inset:0;background:#020b18c9;backdrop-filter:blur(6px)}
+    .quote-dialog{position:relative;z-index:1;width:min(100%,720px);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:28px;box-shadow:0 28px 90px #0007}
+    .quote-close{position:absolute;right:15px;top:12px;width:38px;height:38px;border:0;border-radius:50%;background:#edf3f8;color:#17324d;font-size:27px;cursor:pointer}
+    .quote-heading h2{font-size:29px;color:var(--navy);margin:5px 0}
+    .quote-heading p{font-size:13px;color:var(--muted);margin:0 35px 20px 0}
+    .quote-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .quote-form-grid label{display:flex;flex-direction:column;gap:6px;color:#18334e;font-size:12px;font-weight:600}
+    .quote-form-grid input,.quote-form-grid select,.quote-form-grid textarea{width:100%;border:1px solid #d9e4ef;border-radius:10px;padding:11px 12px;font:400 13px 'Prompt',sans-serif;color:#17324d;background:#fbfdff;outline:none}
+    .quote-form-grid input:focus,.quote-form-grid select:focus,.quote-form-grid textarea:focus{border-color:#1682c4;box-shadow:0 0 0 3px #1682c41c}
+    .quote-full{grid-column:1/-1}.quote-form-grid textarea{resize:vertical}
+    .quote-notice{margin-top:16px;border-radius:10px;background:#eef6fc;color:#315574;padding:11px 13px;font-size:12px}
+    .quote-notice.success{background:#eaf8ef;color:#176238}
+    .quote-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .quote-footnote{font-size:11px;color:#7b8b9b;line-height:1.6;margin:13px 0 0}
+
     .contact{background:var(--paper)}
     .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .contact-item{background:white;border:1px solid #e6edf5;border-radius:16px;padding:22px;text-align:center}
@@ -115,6 +160,11 @@
       section{padding:58px 0}.cards,.portfolio-grid,.contact-grid{grid-template-columns:1fr}
       .portfolio-modal{padding:10px}.portfolio-modal-dialog{border-radius:12px}.feature-list{grid-template-columns:1fr 1fr}
       .live-panel{padding:18px}.intro-copy h2,.about-copy h2{font-size:29px}
+      .service-pro-grid{grid-template-columns:1fr}.service-card-visual{height:205px}
+      .service-card-body p{min-height:0}.service-cta-band{align-items:flex-start;flex-direction:column;padding:22px}
+      .quote-modal{padding:8px}.quote-dialog{padding:22px 17px;border-radius:15px}
+      .quote-form-grid{grid-template-columns:1fr}.quote-full{grid-column:auto}
+      .quote-actions .service-action{flex:1}
     }
   </style>
 </head>
@@ -159,14 +209,93 @@
     </section>
 
     <section class="services" id="services">
-      <div class="container"><div class="section-head"><span class="tag">WHAT WE DO</span><h2>บริการของ KNP LIVE</h2><p>ครบทุกงานสื่อ ตั้งแต่เบื้องหลังการผลิตจนถึงการเผยแพร่สู่ผู้ชม</p></div>
-        <div class="cards">
-          <article class="service-card"><div class="service-icon">📡</div><h3>ถ่ายทอดสด (Live Streaming)</h3><p>ถ่ายทอดสดการแข่งขันกีฬา งานพิธีการ งานประชุม และกิจกรรมสำคัญ ผ่าน Facebook และ YouTube</p></article>
-          <article class="service-card"><div class="service-icon">🎥</div><h3>ถ่ายทำวิดีโอ</h3><p>บันทึกภาพกิจกรรม วิดีโอประชาสัมพันธ์ สารคดีสั้น และเรื่องราวของโรงเรียนหรือชุมชน</p></article>
-          <article class="service-card"><div class="service-icon">📸</div><h3>ถ่ายภาพกิจกรรม</h3><p>ภาพนิ่งงานพิธีการ กิจกรรมการเรียนรู้ กีฬา และภาพประชาสัมพันธ์ที่สื่อสารเรื่องราวได้ชัดเจน</p><a class="service-link" href="https://drive.google.com/drive/folders/1J4w_wEJ4BieJvjKmisa6uS3v1xBPd_xi?usp=sharing" target="_blank" rel="noopener">ดูภาพกิจกรรมทั้งหมด ↗</a></article>
-          <article class="service-card"><div class="service-icon">✂️</div><h3>ตัดต่อและผลิตวิดีโอ</h3><p>ตัดต่อคลิป ไฮไลต์กิจกรรม สปอตประชาสัมพันธ์ ใส่เสียง ดนตรี และกราฟิกประกอบ</p></article>
-          <article class="service-card"><div class="service-icon">🎨</div><h3>ออกแบบกราฟิก</h3><p>ออกแบบโปสเตอร์ ปกไลฟ์ โลโก้ ป้ายประชาสัมพันธ์ อินโฟกราฟิก และสื่อดิจิทัล</p></article>
-          <article class="service-card"><div class="service-icon">💡</div><h3>สื่อสร้างสรรค์เพื่อการศึกษา</h3><p>พัฒนาสื่อการเรียนรู้ สื่อเทคโนโลยี และผลงานสร้างสรรค์เพื่อส่งเสริมการเรียนรู้</p></article>
+      <div class="container">
+        <div class="section-head"><span class="tag">WHAT WE DO</span><h2>บริการของ KNP LIVE</h2>
+          <p>ครบทุกงานสื่อ ตั้งแต่การวางแผน ผลิต ไปจนถึงการเผยแพร่ พร้อมผลงานตัวอย่างให้เลือกชม</p></div>
+        <div class="service-pro-grid">
+          <article class="service-card-pro">
+            <div class="service-card-visual">
+              <img src="https://img.youtube.com/vi/BN-H_ToaXsI/hqdefault.jpg" alt="ถ่ายทอดสด (Live Streaming)" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <span class="service-card-icon" aria-hidden="true">📡</span><span class="service-number">01</span>
+            </div>
+            <div class="service-card-body">
+              <h3>ถ่ายทอดสด (Live Streaming)</h3><p>ถ่ายทอดสดกีฬา งานพิธีการ งานประชุม และกิจกรรมสำคัญ พร้อมระบบภาพและเสียงที่เป็นมืออาชีพ</p>
+              <div class="service-tags"><span class="service-tag">Multi Camera</span><span class="service-tag">OBS Studio</span><span class="service-tag">Facebook / YouTube</span></div>
+              <div class="service-card-actions"><button class="service-action service-action-outline" type="button" data-open-portfolio="0">ดูตัวอย่างถ่ายทอดสด ↗</button>
+                <button class="service-action service-action-primary" type="button" data-quote-service="ถ่ายทอดสด (Live Streaming)">ขอใบเสนอราคา</button>
+              </div>
+            </div>
+          </article>
+          <article class="service-card-pro">
+            <div class="service-card-visual">
+              <img src="https://img.youtube.com/vi/2t3fvC4Cf9c/hqdefault.jpg" alt="ถ่ายทำวิดีโอ" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <span class="service-card-icon" aria-hidden="true">🎥</span><span class="service-number">02</span>
+            </div>
+            <div class="service-card-body">
+              <h3>ถ่ายทำวิดีโอ</h3><p>ผลิตวิดีโอประชาสัมพันธ์ สปอตแนะนำองค์กร สารคดีสั้น และเรื่องราวของโรงเรียนหรือชุมชน</p>
+              <div class="service-tags"><span class="service-tag">วางแผนถ่ายทำ</span><span class="service-tag">วิดีโอประชาสัมพันธ์</span><span class="service-tag">Storytelling</span></div>
+              <div class="service-card-actions"><button class="service-action service-action-outline" type="button" data-open-portfolio="2">ชมวิดีโอตัวอย่าง ↗</button>
+                <button class="service-action service-action-primary" type="button" data-quote-service="ถ่ายทำวิดีโอ">ขอใบเสนอราคา</button>
+              </div>
+            </div>
+          </article>
+          <article class="service-card-pro">
+            <div class="service-card-visual">
+              <img src="https://img.youtube.com/vi/337eGFpePRI/hqdefault.jpg" alt="ถ่ายภาพกิจกรรม" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <span class="service-card-icon" aria-hidden="true">📸</span><span class="service-number">03</span>
+            </div>
+            <div class="service-card-body">
+              <h3>ถ่ายภาพกิจกรรม</h3><p>บันทึกภาพงานพิธีการ กิจกรรมการเรียนรู้ กีฬา และภาพประชาสัมพันธ์ เก็บทุกช่วงเวลาสำคัญ</p>
+              <div class="service-tags"><span class="service-tag">ภาพกิจกรรม</span><span class="service-tag">งานพิธีการ</span><span class="service-tag">กีฬาและชุมชน</span></div>
+              <div class="service-card-actions"><a class="service-action service-action-outline" href="https://drive.google.com/drive/folders/1J4w_wEJ4BieJvjKmisa6uS3v1xBPd_xi?usp=sharing" target="_blank" rel="noopener">ดูอัลบั้มภาพทั้งหมด ↗</a>
+                <button class="service-action service-action-primary" type="button" data-quote-service="ถ่ายภาพกิจกรรม">ขอใบเสนอราคา</button>
+              </div>
+            </div>
+          </article>
+          <article class="service-card-pro">
+            <div class="service-card-visual">
+              <img src="https://img.youtube.com/vi/2t3fvC4Cf9c/hqdefault.jpg" alt="ตัดต่อและผลิตวิดีโอ" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <span class="service-card-icon" aria-hidden="true">✂️</span><span class="service-number">04</span>
+            </div>
+            <div class="service-card-body">
+              <h3>ตัดต่อและผลิตวิดีโอ</h3><p>ตัดต่อคลิปไฮไลต์ สปอตประชาสัมพันธ์ ใส่เสียง ดนตรี คำบรรยาย และกราฟิกประกอบ</p>
+              <div class="service-tags"><span class="service-tag">Video Editing</span><span class="service-tag">Motion Graphics</span><span class="service-tag">Highlight</span></div>
+              <div class="service-card-actions"><button class="service-action service-action-outline" type="button" data-open-portfolio="2">ดูตัวอย่างงานตัดต่อ ↗</button>
+                <button class="service-action service-action-primary" type="button" data-quote-service="ตัดต่อและผลิตวิดีโอ">ขอใบเสนอราคา</button>
+              </div>
+            </div>
+          </article>
+          <article class="service-card-pro">
+            <div class="service-card-visual">
+              <img src="https://img.youtube.com/vi/9oQ9KZlzr80/hqdefault.jpg" alt="ออกแบบกราฟิก" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <span class="service-card-icon" aria-hidden="true">🎨</span><span class="service-number">05</span>
+            </div>
+            <div class="service-card-body">
+              <h3>ออกแบบกราฟิก</h3><p>ออกแบบโปสเตอร์ โลโก้ ปกไลฟ์ อินโฟกราฟิก และสื่อประชาสัมพันธ์ให้ตรงกับภาพลักษณ์องค์กร</p>
+              <div class="service-tags"><span class="service-tag">Poster</span><span class="service-tag">Logo</span><span class="service-tag">Infographic</span></div>
+              <div class="service-card-actions"><button class="service-action service-action-outline" type="button" data-open-portfolio="3">ดูผลงานออกแบบ ↗</button>
+                <button class="service-action service-action-primary" type="button" data-quote-service="ออกแบบกราฟิก">ขอใบเสนอราคา</button>
+              </div>
+            </div>
+          </article>
+          <article class="service-card-pro">
+            <div class="service-card-visual">
+              <img src="https://img.youtube.com/vi/WBkbWjvrpmE/hqdefault.jpg" alt="สื่อสร้างสรรค์เพื่อการศึกษา" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <span class="service-card-icon" aria-hidden="true">💡</span><span class="service-number">06</span>
+            </div>
+            <div class="service-card-body">
+              <h3>สื่อสร้างสรรค์เพื่อการศึกษา</h3><p>พัฒนาสื่อการเรียนรู้ สื่อเทคโนโลยี และผลงานสร้างสรรค์เพื่อส่งเสริมการเรียนรู้</p>
+              <div class="service-tags"><span class="service-tag">Learning Media</span><span class="service-tag">AI + Education</span><span class="service-tag">Digital</span></div>
+              <div class="service-card-actions"><button class="service-action service-action-outline" type="button" data-open-portfolio="4">ดูตัวอย่างสื่อ ↗</button>
+                <button class="service-action service-action-primary" type="button" data-quote-service="สื่อสร้างสรรค์เพื่อการศึกษา">ขอใบเสนอราคา</button>
+              </div>
+            </div>
+          </article></div>
+        <div class="service-cta-band">
+          <div><span class="service-cta-kicker">HAVE A PROJECT IN MIND?</span>
+            <h3>มีงานที่อยากให้ KNP LIVE ช่วยดูแลไหม?</h3>
+            <p>เล่ารายละเอียดเบื้องต้นให้เราทราบ เพื่อประเมินรูปแบบงานและค่าใช้จ่าย</p></div>
+          <button class="service-action service-action-primary service-cta-button" type="button" data-quote-service="">เริ่มขอใบเสนอราคา →</button>
         </div>
       </div>
     </section>
@@ -312,6 +441,107 @@
     });
 
         document.getElementById('year').textContent=new Date().getFullYear();
-  </script>
+  
+    // Service portfolio buttons open the matching item in the existing Lightbox.
+    document.querySelectorAll("[data-open-portfolio]").forEach(button => {
+      button.addEventListener("click", () => {
+        const index = Number(button.dataset.openPortfolio);
+        openPortfolioItem(index);
+      });
+    });
+
+    // Quotation request form: prepares a copyable message; no backend is connected yet.
+    const quoteModal = document.getElementById("quoteModal");
+    const quoteForm = document.getElementById("quoteForm");
+    const quoteService = document.getElementById("quoteService");
+    const quoteNotice = document.getElementById("quoteNotice");
+    function openQuoteModal(serviceName = "") {
+      quoteModal.classList.add("is-open");
+      quoteModal.setAttribute("aria-hidden","false");
+      document.body.style.overflow="hidden";
+      if (serviceName) quoteService.value=serviceName;
+      setTimeout(()=>quoteService.focus(),80);
+    }
+    function closeQuoteModal() {
+      quoteModal.classList.remove("is-open");
+      quoteModal.setAttribute("aria-hidden","true");
+      document.body.style.overflow="";
+    }
+    document.querySelectorAll("[data-quote-service]").forEach(button =>
+      button.addEventListener("click",()=>openQuoteModal(button.dataset.quoteService || ""))
+    );
+    quoteModal.querySelectorAll("[data-close-quote]").forEach(el =>
+      el.addEventListener("click",closeQuoteModal)
+    );
+    quoteForm.addEventListener("submit",async event=>{
+      event.preventDefault();
+      if(!quoteForm.reportValidity()) return;
+      const val=id=>document.getElementById(id).value.trim();
+      const message=[
+        "คำขอใช้บริการ / ขอใบเสนอราคา — KNP LIVE",
+        "บริการ: "+val("quoteService"),
+        "ชื่อผู้ติดต่อ / หน่วยงาน: "+val("quoteName"),
+        "เบอร์โทรศัพท์: "+val("quotePhone"),
+        "วันที่ต้องการใช้บริการ: "+(val("quoteDate")||"ยังไม่ระบุ"),
+        "สถานที่จัดงาน: "+(val("quoteLocation")||"ยังไม่ระบุ"),
+        "งบประมาณ: "+val("quoteBudget"),
+        "รายละเอียดงาน: "+(val("quoteDetail")||"ไม่มีรายละเอียดเพิ่มเติม")
+      ].join("\n");
+      try {
+        if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(message);
+        else {
+          const temp=document.createElement("textarea");temp.value=message;
+          temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);
+          temp.select();const ok=document.execCommand("copy");temp.remove();
+          if(!ok) throw new Error("copy failed");
+        }
+        quoteNotice.textContent="คัดลอกคำขอเรียบร้อยแล้ว นำข้อความไปส่งให้ KNP LIVE ผ่านช่องทางติดต่อได้เลย";
+        quoteNotice.classList.add("success");
+      } catch(err) {
+        quoteNotice.textContent="คัดลอกอัตโนมัติไม่ได้ กรุณาลองอีกครั้ง หรือโทร 089-428-0492";
+        quoteNotice.classList.remove("success");
+      }
+    });
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape" && quoteModal.classList.contains("is-open")) closeQuoteModal();
+    });
+
+</script>
+
+
+    <div class="quote-modal" id="quoteModal" aria-hidden="true">
+      <div class="quote-backdrop" data-close-quote></div>
+      <div class="quote-dialog" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+        <button class="quote-close" type="button" aria-label="ปิด" data-close-quote>×</button>
+        <div class="quote-heading"><span class="tag">LET'S WORK TOGETHER</span>
+          <h2 id="quoteTitle">ขอใบเสนอราคา</h2>
+          <p>กรอกข้อมูลเบื้องต้น แล้วคัดลอกคำขอเพื่อนำไปส่งให้ KNP LIVE</p></div>
+        <form id="quoteForm">
+          <div class="quote-form-grid">
+            <label>บริการที่สนใจ<select id="quoteService" required>
+              <option value="">เลือกบริการ</option>
+              <option>ถ่ายทอดสด (Live Streaming)</option><option>ถ่ายทำวิดีโอ</option>
+              <option>ถ่ายภาพกิจกรรม</option><option>ตัดต่อและผลิตวิดีโอ</option>
+              <option>ออกแบบกราฟิก</option><option>สื่อสร้างสรรค์เพื่อการศึกษา</option>
+            </select></label>
+            <label>ชื่อผู้ติดต่อ / หน่วยงาน<input id="quoteName" required placeholder="ระบุชื่อหรือหน่วยงาน"></label>
+            <label>เบอร์โทรศัพท์<input id="quotePhone" type="tel" required placeholder="เช่น 08X-XXX-XXXX"></label>
+            <label>วันที่ต้องการใช้บริการ<input id="quoteDate" type="date"></label>
+            <label>สถานที่จัดงาน<input id="quoteLocation" placeholder="อำเภอ / จังหวัด / สถานที่"></label>
+            <label>งบประมาณโดยประมาณ<select id="quoteBudget">
+              <option>ยังไม่กำหนด</option><option>ต่ำกว่า 3,000 บาท</option>
+              <option>3,000–5,000 บาท</option><option>5,001–10,000 บาท</option>
+              <option>10,001–20,000 บาท</option><option>มากกว่า 20,000 บาท</option>
+            </select></label>
+            <label class="quote-full">รายละเอียดงาน<textarea id="quoteDetail" rows="4" placeholder="ระบุรูปแบบงาน จำนวนชั่วโมง จำนวนกล้อง หรือรายละเอียดที่ต้องการ"></textarea></label>
+          </div>
+          <div class="quote-notice" id="quoteNotice" role="status">เมื่อกดคัดลอก ระบบจะจัดรูปแบบคำขอให้ เพื่อนำไปส่งผ่านช่องทางติดต่อของคุณ</div>
+          <div class="quote-actions"><button class="service-action service-action-primary" type="submit">คัดลอกคำขอ</button>
+            <a class="service-action service-action-outline" href="tel:0894280492">โทร 089-428-0492</a></div>
+          <p class="quote-footnote">แบบฟอร์มนี้ยังไม่ส่งข้อมูลเข้าระบบหลังบ้านโดยอัตโนมัติ กรุณาคัดลอกข้อความแล้วส่งให้ KNP LIVE หรือโทรติดต่อ</p>
+        </form>
+      </div>
+    </div>
+
 </body>
 </html>
