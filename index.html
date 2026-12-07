@@ -359,7 +359,44 @@
 
   <footer><div class="container"><div><strong>KNP LIVE STREAM</strong><br>สร้างสื่อออนไลน์ สไตล์ครูณัฐพล</div><div>© <span id="year"></span> KNP LIVE STREAM. All rights reserved.</div></div></footer>
   <a class="backtop" href="#home" aria-label="กลับขึ้นด้านบน">↑</a>
-  <script>
+      <div class="quote-modal" id="quoteModal" aria-hidden="true">
+      <div class="quote-backdrop" data-close-quote></div>
+      <div class="quote-dialog" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+        <button class="quote-close" type="button" aria-label="ปิด" data-close-quote>×</button>
+        <div class="quote-heading"><span class="tag">LET'S WORK TOGETHER</span>
+          <h2 id="quoteTitle">ขอใบเสนอราคา</h2>
+          <p>กรอกข้อมูลเบื้องต้นเพื่อส่งคำขอใช้บริการไปยัง KNP LIVE</p></div>
+        <form id="quoteForm">
+          <div class="quote-form-grid">
+            <label>บริการที่สนใจ<select id="quoteService" required>
+              <option value="">เลือกบริการ</option>
+              <option>ถ่ายทอดสด (Live Streaming)</option><option>ถ่ายทำวิดีโอ</option>
+              <option>ถ่ายภาพกิจกรรม</option><option>ตัดต่อและผลิตวิดีโอ</option>
+              <option>ออกแบบกราฟิก</option><option>สื่อสร้างสรรค์เพื่อการศึกษา</option>
+            </select></label>
+            <label>ชื่อผู้ติดต่อ / หน่วยงาน<input id="quoteName" required placeholder="ระบุชื่อหรือหน่วยงาน"></label>
+            <label>เบอร์โทรศัพท์<input id="quotePhone" type="tel" required placeholder="เช่น 08X-XXX-XXXX"></label>
+            <label>LINE ID (ถ้ามี)<input id="quoteLineId" placeholder="ระบุ LINE ID สำหรับติดต่อกลับ"></label>
+            <label>วันที่ต้องการใช้บริการ<input id="quoteDate" type="date"></label>
+            <label>สถานที่จัดงาน<input id="quoteLocation" placeholder="อำเภอ / จังหวัด / สถานที่"></label>
+            <label>งบประมาณโดยประมาณ<select id="quoteBudget">
+              <option>ยังไม่กำหนด</option><option>ต่ำกว่า 3,000 บาท</option>
+              <option>3,000–5,000 บาท</option><option>5,001–10,000 บาท</option>
+              <option>10,001–20,000 บาท</option><option>มากกว่า 20,000 บาท</option>
+            </select></label>
+            <label class="quote-full">รายละเอียดงาน<textarea id="quoteDetail" rows="4" placeholder="ระบุรูปแบบงาน จำนวนชั่วโมง จำนวนกล้อง หรือรายละเอียดที่ต้องการ"></textarea></label>
+          </div>
+          <label class="quote-honeypot" aria-hidden="true">Leave this field empty<input id="quoteWebsite" name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="quote-consent"><input id="quoteConsent" type="checkbox" required> ข้าพเจ้ายินยอมให้ KNP LIVE ใช้ข้อมูลนี้เพื่อติดต่อกลับและประเมินการให้บริการ</label>
+          <div class="quote-notice" id="quoteNotice" role="status">กรุณากรอกข้อมูลให้ครบถ้วนก่อนส่งคำขอ ระบบจะส่งข้อมูลไปยัง KNP LIVE</div>
+          <div class="quote-actions"><button class="service-action service-action-primary" type="submit">ส่งคำขอใช้บริการ</button>
+            <a class="service-action service-action-outline" href="tel:0894280492">โทร 089-428-0492</a></div>
+          <p class="quote-footnote">ข้อมูลที่ส่งจะถูกนำไปใช้เพื่อติดต่อกลับและประเมินงาน หากต้องการยืนยันการรับคำขอ โปรดติดต่อ 089-428-0492</p>
+        </form>
+      </div>
+    </div>
+
+<script>
     const menuBtn=document.getElementById('menuBtn');
     const nav=document.getElementById('mainNav');
     menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰';});
@@ -563,42 +600,7 @@
 </script>
 
 
-    <div class="quote-modal" id="quoteModal" aria-hidden="true">
-      <div class="quote-backdrop" data-close-quote></div>
-      <div class="quote-dialog" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
-        <button class="quote-close" type="button" aria-label="ปิด" data-close-quote>×</button>
-        <div class="quote-heading"><span class="tag">LET'S WORK TOGETHER</span>
-          <h2 id="quoteTitle">ขอใบเสนอราคา</h2>
-          <p>กรอกข้อมูลเบื้องต้นเพื่อส่งคำขอใช้บริการไปยัง KNP LIVE</p></div>
-        <form id="quoteForm">
-          <div class="quote-form-grid">
-            <label>บริการที่สนใจ<select id="quoteService" required>
-              <option value="">เลือกบริการ</option>
-              <option>ถ่ายทอดสด (Live Streaming)</option><option>ถ่ายทำวิดีโอ</option>
-              <option>ถ่ายภาพกิจกรรม</option><option>ตัดต่อและผลิตวิดีโอ</option>
-              <option>ออกแบบกราฟิก</option><option>สื่อสร้างสรรค์เพื่อการศึกษา</option>
-            </select></label>
-            <label>ชื่อผู้ติดต่อ / หน่วยงาน<input id="quoteName" required placeholder="ระบุชื่อหรือหน่วยงาน"></label>
-            <label>เบอร์โทรศัพท์<input id="quotePhone" type="tel" required placeholder="เช่น 08X-XXX-XXXX"></label>
-            <label>LINE ID (ถ้ามี)<input id="quoteLineId" placeholder="ระบุ LINE ID สำหรับติดต่อกลับ"></label>
-            <label>วันที่ต้องการใช้บริการ<input id="quoteDate" type="date"></label>
-            <label>สถานที่จัดงาน<input id="quoteLocation" placeholder="อำเภอ / จังหวัด / สถานที่"></label>
-            <label>งบประมาณโดยประมาณ<select id="quoteBudget">
-              <option>ยังไม่กำหนด</option><option>ต่ำกว่า 3,000 บาท</option>
-              <option>3,000–5,000 บาท</option><option>5,001–10,000 บาท</option>
-              <option>10,001–20,000 บาท</option><option>มากกว่า 20,000 บาท</option>
-            </select></label>
-            <label class="quote-full">รายละเอียดงาน<textarea id="quoteDetail" rows="4" placeholder="ระบุรูปแบบงาน จำนวนชั่วโมง จำนวนกล้อง หรือรายละเอียดที่ต้องการ"></textarea></label>
-          </div>
-          <label class="quote-honeypot" aria-hidden="true">Leave this field empty<input id="quoteWebsite" name="website" tabindex="-1" autocomplete="off"></label>
-          <label class="quote-consent"><input id="quoteConsent" type="checkbox" required> ข้าพเจ้ายินยอมให้ KNP LIVE ใช้ข้อมูลนี้เพื่อติดต่อกลับและประเมินการให้บริการ</label>
-          <div class="quote-notice" id="quoteNotice" role="status">กรุณากรอกข้อมูลให้ครบถ้วนก่อนส่งคำขอ ระบบจะส่งข้อมูลไปยัง KNP LIVE</div>
-          <div class="quote-actions"><button class="service-action service-action-primary" type="submit">ส่งคำขอใช้บริการ</button>
-            <a class="service-action service-action-outline" href="tel:0894280492">โทร 089-428-0492</a></div>
-          <p class="quote-footnote">ข้อมูลที่ส่งจะถูกนำไปใช้เพื่อติดต่อกลับและประเมินงาน หากต้องการยืนยันการรับคำขอ โปรดติดต่อ 089-428-0492</p>
-        </form>
-      </div>
-    </div>
+
 
 </body>
 </html>
