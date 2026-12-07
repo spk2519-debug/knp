@@ -1,23 +1,13 @@
-KNP LIVE STREAM — Professional Services Edition
+KNP LIVE ONLINE REQUEST — VERSION 1
 
-สิ่งที่เพิ่ม:
-- ปรับบริการทั้ง 6 หมวดเป็นการ์ดภาพปกจากวิดีโอ YouTube
-- มีคำอธิบาย จุดเด่น และปุ่มดูผลงาน/ขอใบเสนอราคา
-- ปุ่มดูผลงานเปิดวิดีโอใน Lightbox ที่มีอยู่
-- ถ่ายภาพกิจกรรมเชื่อม Google Drive อัลบั้มเดิม
-- แบบฟอร์มขอใบเสนอราคา: บริการ ชื่อ เบอร์โทร วันที่ สถานที่ งบประมาณ และรายละเอียด
-- ปุ่มคัดลอกข้อความคำขอ และปุ่มโทร 089-428-0492
-- Responsive สำหรับมือถือและคอมพิวเตอร์
+ชุดนี้ต่อยอดจากเว็บไซต์ KNP LIVE เดิม เพิ่มแบบฟอร์มส่งคำขอใช้บริการไปยัง Google Sheets ผ่าน Google Apps Script
 
-วิธีใช้งาน:
-แตก ZIP แล้วเปิด index.html หรืออัปโหลดทั้งโฟลเดอร์ขึ้นเว็บโฮสติ้ง
+เริ่มต้น:
+1) อ่าน INSTALL_MANAGEMENT_SYSTEM_TH.txt
+2) ตั้งค่า Script Properties: SPREADSHEET_ID (และ NOTIFY_EMAIL หากต้องการ)
+3) Run setupKnpLiveSheet
+4) Deploy Apps Script เป็น Web App (Execute as Me / Anyone)
+5) ใส่ URL /exec ลงใน index.html แทน PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE
+6) เผยแพร่ index.html และ assets/ ไปยัง GitHub Pages
 
-ข้อจำกัด:
-แบบฟอร์มยังไม่ส่งข้อมูลไปฐานข้อมูล อีเมล หรือ LINE อัตโนมัติ เพราะยังไม่ได้กำหนดปลายทาง/ระบบรับข้อมูล
-ปัจจุบันสามารถคัดลอกคำขอแล้วนำไปส่งให้ KNP LIVE ได้ หรือโทรตามเบอร์ที่แสดง
-
-
-เพิ่มระบบ KNP LIVE Management System
-ดูคู่มือติดตั้งที่ INSTALL_MANAGEMENT_SYSTEM_TH.txt
-หน้าแอดมิน: admin.html
-Backend source: google-apps-script/Code.gs
+หมายเหตุ: admin.html รุ่นทดลองเดิมถูกตัดออกจากแพ็กเกจนี้ เพราะการเก็บ Admin Key ในหน้าเว็บสาธารณะไม่ปลอดภัย และขอบเขตเวอร์ชันนี้เน้นรับคำขอเท่านั้น
