@@ -473,35 +473,85 @@
     quoteModal.querySelectorAll("[data-close-quote]").forEach(el =>
       el.addEventListener("click",closeQuoteModal)
     );
-    quoteForm.addEventListener("submit",async event=>{
+
+    // ===== KNP LIVE CLOUD REQUEST API =====
+    // หลัง Deploy Google Apps Script ให้นำ Web App URL มาใส่แทนข้อความนี้
+    const KNP_LIVE_API_URL = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    quoteForm.addEventListener("submit", async event => {
       event.preventDefault();
-      if(!quoteForm.reportValidity()) return;
-      const val=id=>document.getElementById(id).value.trim();
-      const message=[
+      if (!quoteForm.reportValidity()) return;
+
+      const val = id => document.getElementById(id).value.trim();
+      const payload = {
+        action: "submitInquiry",
+        service: val("quoteService"),
+        name: val("quoteName"),
+        phone: val("quotePhone"),
+        eventDate: val("quoteDate"),
+        location: val("quoteLocation"),
+        budget: val("quoteBudget"),
+        detail: val("quoteDetail"),
+        website: "" // honeypot field; leave empty
+      };
+
+      const message = [
         "คำขอใช้บริการ / ขอใบเสนอราคา — KNP LIVE",
-        "บริการ: "+val("quoteService"),
-        "ชื่อผู้ติดต่อ / หน่วยงาน: "+val("quoteName"),
-        "เบอร์โทรศัพท์: "+val("quotePhone"),
-        "วันที่ต้องการใช้บริการ: "+(val("quoteDate")||"ยังไม่ระบุ"),
-        "สถานที่จัดงาน: "+(val("quoteLocation")||"ยังไม่ระบุ"),
-        "งบประมาณ: "+val("quoteBudget"),
-        "รายละเอียดงาน: "+(val("quoteDetail")||"ไม่มีรายละเอียดเพิ่มเติม")
-      ].join("\n");
-      try {
-        if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(message);
-        else {
-          const temp=document.createElement("textarea");temp.value=message;
-          temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);
-          temp.select();const ok=document.execCommand("copy");temp.remove();
-          if(!ok) throw new Error("copy failed");
+        "บริการ: " + payload.service,
+        "ชื่อผู้ติดต่อ / หน่วยงาน: " + payload.name,
+        "เบอร์โทรศัพท์: " + payload.phone,
+        "วันที่ต้องการใช้บริการ: " + (payload.eventDate || "ยังไม่ระบุ"),
+        "สถานที่จัดงาน: " + (payload.location || "ยังไม่ระบุ"),
+        "งบประมาณ: " + payload.budget,
+        "รายละเอียดงาน: " + (payload.detail || "ไม่มีรายละเอียดเพิ่มเติม")
+      ].join("\\n");
+
+      const apiReady = KNP_LIVE_API_URL.startsWith("https://script.google.com/macros/s/");
+      if (!apiReady) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(message);
+          else {
+            const temp = document.createElement("textarea");
+            temp.value = message; temp.style.position = "fixed"; temp.style.opacity = "0";
+            document.body.appendChild(temp); temp.select();
+            const ok = document.execCommand("copy"); temp.remove();
+            if (!ok) throw new Error("copy failed");
+          }
+          quoteNotice.textContent = "เว็บไซต์ยังไม่ได้เชื่อม Google Apps Script จึงคัดลอกคำขอให้แล้ว กรุณานำข้อความไปส่งให้ KNP LIVE";
+          quoteNotice.classList.add("success");
+        } catch (err) {
+          quoteNotice.textContent = "ยังไม่ได้ตั้งค่าระบบรับคำขอ กรุณาติดต่อ KNP LIVE ทางโทรศัพท์ 089-428-0492";
+          quoteNotice.classList.remove("success");
         }
-        quoteNotice.textContent="คัดลอกคำขอเรียบร้อยแล้ว นำข้อความไปส่งให้ KNP LIVE ผ่านช่องทางติดต่อได้เลย";
+        return;
+      }
+
+      const submitButton = quoteForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      submitButton.textContent = "กำลังส่งคำขอ...";
+      quoteNotice.textContent = "กำลังส่งข้อมูลคำขอไปยังระบบ KNP LIVE";
+      quoteNotice.classList.remove("success");
+
+      try {
+        // Apps Script accepts text/plain without a browser CORS preflight.
+        await fetch(KNP_LIVE_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        quoteNotice.textContent = "ส่งคำขอแล้ว หากต้องการยืนยันการรับข้อมูล กรุณาติดต่อ 089-428-0492";
         quoteNotice.classList.add("success");
-      } catch(err) {
-        quoteNotice.textContent="คัดลอกอัตโนมัติไม่ได้ กรุณาลองอีกครั้ง หรือโทร 089-428-0492";
+        quoteForm.reset();
+      } catch (err) {
+        quoteNotice.textContent = "ส่งคำขอไม่สำเร็จ กรุณาลองใหม่ หรือติดต่อ 089-428-0492";
         quoteNotice.classList.remove("success");
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "ส่งคำขอใช้บริการ";
       }
     });
+
     document.addEventListener("keydown",event=>{
       if(event.key==="Escape" && quoteModal.classList.contains("is-open")) closeQuoteModal();
     });
@@ -535,8 +585,9 @@
             </select></label>
             <label class="quote-full">รายละเอียดงาน<textarea id="quoteDetail" rows="4" placeholder="ระบุรูปแบบงาน จำนวนชั่วโมง จำนวนกล้อง หรือรายละเอียดที่ต้องการ"></textarea></label>
           </div>
+          <label class="quote-honeypot" aria-hidden="true">Leave this field empty<input id="quoteWebsite" name="website" tabindex="-1" autocomplete="off"></label>
           <div class="quote-notice" id="quoteNotice" role="status">เมื่อกดคัดลอก ระบบจะจัดรูปแบบคำขอให้ เพื่อนำไปส่งผ่านช่องทางติดต่อของคุณ</div>
-          <div class="quote-actions"><button class="service-action service-action-primary" type="submit">คัดลอกคำขอ</button>
+          <div class="quote-actions"><button class="service-action service-action-primary" type="submit">ส่งคำขอใช้บริการ</button>
             <a class="service-action service-action-outline" href="tel:0894280492">โทร 089-428-0492</a></div>
           <p class="quote-footnote">แบบฟอร์มนี้ยังไม่ส่งข้อมูลเข้าระบบหลังบ้านโดยอัตโนมัติ กรุณาคัดลอกข้อความแล้วส่งให้ KNP LIVE หรือโทรติดต่อ</p>
         </form>
