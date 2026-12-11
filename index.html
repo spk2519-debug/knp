@@ -142,6 +142,39 @@
     .quote-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
     .quote-footnote{font-size:11px;color:#7b8b9b;line-height:1.6;margin:13px 0 0}
 
+
+    /* ===== KNP LIVE PUBLIC JOB QUEUE ===== */
+    .job-queue{background:linear-gradient(180deg,#f5f8fc 0%,#eef4fa 100%)}
+    .queue-panel{max-width:920px;margin:0 auto;background:#fff;border:1px solid #e1eaf3;border-radius:22px;padding:26px;box-shadow:0 14px 38px #09274712}
+    .queue-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .queue-toolbar strong{display:block;color:var(--navy);font:600 18px 'Kanit',sans-serif}
+    .queue-updated{font-size:12px;color:var(--muted);margin-top:2px}
+    .queue-refresh{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:1px solid #cfe0ef;border-radius:11px;background:#f5faff;color:#075c98;font:600 13px 'Prompt',sans-serif;cursor:pointer;transition:.2s}
+    .queue-refresh:hover{background:#eaf5ff;border-color:#8dbde0;transform:translateY(-1px)}
+    .queue-refresh:disabled{opacity:.65;cursor:wait;transform:none}
+    .queue-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .queue-row{min-width:0;display:flex;flex-direction:column;gap:12px;padding:17px;border:1px solid #e5edf5;border-radius:15px;background:linear-gradient(145deg,#fff,#f9fbfe);box-shadow:0 5px 16px #0b31500a}
+    .queue-id{font:600 13px/1.6 'Prompt',sans-serif;color:#18334e;overflow-wrap:anywhere}
+    .queue-status{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600;background:#edf2f7;color:#42566b}
+    .queue-status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+    .queue-status.s-contact{background:#e8f3ff;color:#1766a6}
+    .queue-status.s-quote{background:#fff5d9;color:#966400}
+    .queue-status.s-confirm{background:#e9f8ef;color:#187341}
+    .queue-status.s-work{background:#eaf0ff;color:#435fc0}
+    .queue-status.s-delivered{background:#e5f8f5;color:#087d70}
+    .queue-status.s-closed{background:#edf1f5;color:#586777}
+    .queue-status.s-cancel{background:#fff0f0;color:#b83232}
+    .queue-state{grid-column:1/-1;padding:25px 18px;text-align:center;border:1px dashed #d5e1ed;border-radius:14px;background:#f9fbfd;color:#63768a;font-size:14px}
+    .queue-state.queue-error{background:#fff7f5;border-color:#f0c9c1;color:#a33c2c}
+    .queue-privacy{margin:17px 0 0;color:#74869a;text-align:center;font-size:12px}
+    @media(max-width:650px){
+      .queue-panel{padding:17px;border-radius:16px}
+      .queue-toolbar{align-items:flex-start;flex-direction:column}
+      .queue-refresh{width:100%}
+      .queue-list{grid-template-columns:1fr}
+      .queue-id{font-size:12px}
+    }
+
     .contact{background:var(--paper)}
     .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .contact-item{background:white;border:1px solid #e6edf5;border-radius:16px;padding:22px;text-align:center}
@@ -624,26 +657,44 @@
       return '';
     }
     function queueEscape(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    let queueLoading = false;
     function loadPublicQueue(){
-      if(!queueList) return;
+      if(!queueList || queueLoading) return;
+      queueLoading = true;
+      if(queueRefresh){queueRefresh.disabled=true;queueRefresh.textContent='↻ กำลังอัปเดต…';}
       queueList.innerHTML='<div class="queue-state">กำลังโหลดรายการคิวรับงาน…</div>';
       const callback='knpQueueCallback_'+Date.now()+'_'+Math.floor(Math.random()*100000);
       const script=document.createElement('script');
       let finished=false;
       const cleanup=()=>{try{delete window[callback]}catch(_){window[callback]=undefined}script.remove();};
-      const timeout=setTimeout(()=>{if(finished)return;finished=true;cleanup();queueList.innerHTML='<div class="queue-state queue-error">ไม่สามารถโหลดคิวรับงานได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง</div>';queueUpdated.textContent='ยังไม่สามารถอัปเดตข้อมูลได้';},15000);
+      const finish=()=>{
+        queueLoading=false;
+        if(queueRefresh){queueRefresh.disabled=false;queueRefresh.textContent='↻ รีเฟรชคิวงาน';}
+      };
+      const timeout=setTimeout(()=>{
+        if(finished)return;finished=true;cleanup();finish();
+        queueList.innerHTML='<div class="queue-state queue-error">ไม่สามารถโหลดคิวรับงานได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง</div>';
+        queueUpdated.textContent='ยังไม่สามารถอัปเดตข้อมูลได้';
+      },15000);
       window[callback]=(result)=>{
-        if(finished)return;finished=true;clearTimeout(timeout);cleanup();
+        if(finished)return;finished=true;clearTimeout(timeout);cleanup();finish();
         if(!result||result.ok!==true||!Array.isArray(result.rows)){
-          queueList.innerHTML='<div class="queue-state queue-error">ระบบคิวรับงานยังไม่พร้อมให้บริการ</div>';queueUpdated.textContent='ไม่สามารถอ่านข้อมูลได้';return;
+          queueList.innerHTML='<div class="queue-state queue-error">ระบบคิวรับงานยังไม่พร้อมให้บริการ</div>';
+          queueUpdated.textContent='ไม่สามารถอ่านข้อมูลได้';return;
         }
-        if(!result.rows.length){queueList.innerHTML='<div class="queue-state">ยังไม่มีรายการคิวรับงาน</div>';}
-        else{
-          queueList.innerHTML=result.rows.map(row=>`<article class="queue-row"><span class="queue-id">${queueEscape(row.requestId)}</span><span class="queue-status ${queueStatusClass(row.status)}">${queueEscape(row.status||'รอตรวจสอบ')}</span></article>`).join('');
+        const safeRows=result.rows.filter(row=>row && row.requestId).slice(0,30);
+        if(!safeRows.length){
+          queueList.innerHTML='<div class="queue-state">ยังไม่มีรายการคิวรับงาน</div>';
+        }else{
+          queueList.innerHTML=safeRows.map(row=>`<article class="queue-row"><span class="queue-id">${queueEscape(row.requestId)}</span><span class="queue-status ${queueStatusClass(row.status)}">${queueEscape(row.status||'รอตรวจสอบ')}</span></article>`).join('');
         }
         queueUpdated.textContent='อัปเดตล่าสุด '+new Date().toLocaleString('th-TH');
       };
-      script.onerror=()=>{if(finished)return;finished=true;clearTimeout(timeout);cleanup();queueList.innerHTML='<div class="queue-state queue-error">เชื่อมต่อระบบคิวรับงานไม่สำเร็จ กรุณาลองใหม่</div>';queueUpdated.textContent='การเชื่อมต่อล้มเหลว';};
+      script.onerror=()=>{
+        if(finished)return;finished=true;clearTimeout(timeout);cleanup();finish();
+        queueList.innerHTML='<div class="queue-state queue-error">เชื่อมต่อระบบคิวรับงานไม่สำเร็จ กรุณาลองใหม่</div>';
+        queueUpdated.textContent='การเชื่อมต่อล้มเหลว';
+      };
       script.src=QUEUE_API_URL+'&callback='+encodeURIComponent(callback)+'&_='+Date.now();
       document.head.appendChild(script);
     }
