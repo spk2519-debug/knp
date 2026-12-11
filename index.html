@@ -10,6 +10,52 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
+.queue-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.queue-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: #f8fbff;
+  border: 1px solid #dce8f5;
+  border-radius: 16px;
+}
+
+.queue-id {
+  color: #0b3155;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.queue-status {
+  display: inline-block;
+  width: fit-content;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #e8f0f8;
+  color: #244765;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.queue-state {
+  grid-column: 1 / -1;
+  padding: 24px;
+  text-align: center;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .queue-list {
+    grid-template-columns: 1fr;
+  }
+}
+
     :root{--navy:#071a35;--blue:#0756a5;--cyan:#20c7ef;--gold:#ffc928;--orange:#f47721;--ink:#13243a;--muted:#64748b;--paper:#f4f7fb;--white:#fff}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Prompt',sans-serif;color:var(--ink);background:#fff;line-height:1.7}
     a{color:inherit;text-decoration:none}.container{width:min(1160px,92%);margin:auto}
@@ -764,7 +810,90 @@
 </script>
 
 
+<script>
+/* KNP LIVE - Public Job Queue */
+const KNP_QUEUE_API =
+'https://script.google.com/macros/s/AKfycbwA7E-fqb_NSP7jHqauW4lPUObIf_BGQxYAQnp98k6gl1mx5TtTu6Vz7rL2iEcOFs1S/exec';
 
+let queueTimeout = null;
+let queueScript = null;
+
+function refreshPublicQueue() {
+  const container = document.getElementById('publicQueueList');
+
+  if (!container) return;
+
+  container.innerHTML =
+    '<div class="queue-state">กำลังโหลดรายการคิวรับงาน…</div>';
+
+  // ป้องกันการเรียกซ้ำ
+  if (queueTimeout) clearTimeout(queueTimeout);
+  if (queueScript) queueScript.remove();
+
+  // กำหนด Timeout
+  queueTimeout = setTimeout(() => {
+    container.innerHTML =
+      '<div class="queue-state">เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่</div>';
+    if (queueScript) queueScript.remove();
+  }, 15000);
+
+  // JSONP callback
+  window.handleQueue = function(data) {
+    clearTimeout(queueTimeout);
+
+    if (!data || data.ok !== true || !Array.isArray(data.rows)) {
+      container.innerHTML =
+        '<div class="queue-state">ไม่สามารถอ่านข้อมูลคิวรับงานได้</div>';
+      return;
+    }
+
+    if (data.rows.length === 0) {
+      container.innerHTML =
+        '<div class="queue-state">ยังไม่มีรายการคิวรับงาน</div>';
+      return;
+    }
+
+    container.innerHTML = '';
+
+    data.rows.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'queue-item';
+
+      const id = document.createElement('strong');
+      id.className = 'queue-id';
+      id.textContent = item.requestId || '-';
+
+      const status = document.createElement('span');
+      status.className = 'queue-status';
+      status.textContent = item.status || 'ไม่ระบุสถานะ';
+
+      card.appendChild(id);
+      card.appendChild(status);
+      container.appendChild(card);
+    });
+  };
+
+  // เรียก Apps Script API
+  queueScript = document.createElement('script');
+  queueScript.src =
+    KNP_QUEUE_API +
+    '?action=publicQueue&callback=handleQueue';
+
+  queueScript.onerror = function() {
+    clearTimeout(queueTimeout);
+    container.innerHTML =
+      '<div class="queue-state">เกิดข้อผิดพลาดในการเชื่อมต่อ API</div>';
+  };
+
+  document.body.appendChild(queueScript);
+}
+
+// โหลดครั้งแรก
+document.addEventListener('DOMContentLoaded', refreshPublicQueue);
+
+// อัปเดตอัตโนมัติทุก 90 วินาที
+setInterval(refreshPublicQueue, 90000);
+</script>
 
 </body>
 </html>
