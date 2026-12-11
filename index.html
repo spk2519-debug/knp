@@ -167,6 +167,20 @@
     .queue-state{grid-column:1/-1;padding:25px 18px;text-align:center;border:1px dashed #d5e1ed;border-radius:14px;background:#f9fbfd;color:#63768a;font-size:14px}
     .queue-state.queue-error{background:#fff7f5;border-color:#f0c9c1;color:#a33c2c}
     .queue-privacy{margin:17px 0 0;color:#74869a;text-align:center;font-size:12px}
+    .queue-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 18px}
+    .queue-stat{padding:14px 15px;border:1px solid #e5edf5;border-radius:14px;background:#f8fbff}
+    .queue-stat strong{display:block;color:#102b49;font:700 25px/1.2 'Kanit',sans-serif}
+    .queue-stat span{display:block;margin-top:4px;color:#71849a;font-size:12px}
+    .queue-filters{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+    .queue-filters label{font-size:12px;color:#60758b;font-weight:600}
+    .queue-filter{min-width:190px;border:1px solid #d8e4ef;border-radius:10px;padding:9px 12px;background:#fff;color:#17324d;font:400 13px 'Prompt',sans-serif}
+    .queue-auto{font-size:11px;color:#8292a4;margin-left:auto}
+    @media(max-width:650px){
+      .queue-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .queue-filters{align-items:stretch;flex-direction:column}
+      .queue-filter{width:100%}
+      .queue-auto{margin-left:0}
+    }
     @media(max-width:650px){
       .queue-panel{padding:17px;border-radius:16px}
       .queue-toolbar{align-items:flex-start;flex-direction:column}
@@ -377,7 +391,23 @@
       <div class="container">
         <div class="section-head"><span class="tag">KNP LIVE JOB QUEUE</span><h2>คิวรับงานและสถานะงาน</h2><p>ติดตามสถานะคำขอใช้บริการของ KNP LIVE ด้วยเลขที่คิว</p></div>
         <div class="queue-panel">
-          <div class="queue-toolbar"><div><strong>รายการคิวรับงานล่าสุด</strong><div class="queue-updated" id="queueUpdated">กำลังเชื่อมต่อข้อมูล…</div></div><button type="button" class="queue-refresh" id="queueRefresh">↻ รีเฟรชคิวงาน</button></div>
+          <div class="queue-toolbar"><div><strong>ภาพรวมคิวรับงาน</strong><div class="queue-updated" id="queueUpdated">กำลังเชื่อมต่อข้อมูล…</div></div><button type="button" class="queue-refresh" id="queueRefresh">↻ รีเฟรชคิวงาน</button></div>
+          <div class="queue-stats" aria-label="สรุปจำนวนคิวรับงาน">
+            <div class="queue-stat"><strong id="queueTotal">—</strong><span>คิวทั้งหมด</span></div>
+            <div class="queue-stat"><strong id="queueNew">—</strong><span>คำขอใหม่</span></div>
+            <div class="queue-stat"><strong id="queueActive">—</strong><span>กำลังดำเนินการ</span></div>
+            <div class="queue-stat"><strong id="queueDone">—</strong><span>ส่งมอบ / ปิดงาน</span></div>
+          </div>
+          <div class="queue-filters">
+            <label for="queueStatusFilter">กรองตามสถานะ</label>
+            <select class="queue-filter" id="queueStatusFilter">
+              <option value="">ทุกสถานะ</option>
+              <option>คำขอใหม่</option><option>ติดต่อแล้ว</option><option>เสนอราคาแล้ว</option>
+              <option>ยืนยันงาน</option><option>กำลังดำเนินงาน</option><option>ส่งมอบงาน</option>
+              <option>ปิดงาน</option><option>ยกเลิก</option>
+            </select>
+            <span class="queue-auto">ระบบอัปเดตอัตโนมัติทุก 90 วินาที</span>
+          </div>
           <div class="queue-list" id="publicQueueList" aria-live="polite"><div class="queue-state">กำลังโหลดรายการคิวรับงาน…</div></div>
           <p class="queue-privacy">แสดงเฉพาะเลขที่คิวและสถานะงาน โดยไม่เปิดเผยข้อมูลส่วนบุคคลของผู้ติดต่อ</p>
         </div>
@@ -641,11 +671,19 @@
       if(event.key==="Escape" && quoteModal.classList.contains("is-open")) closeQuoteModal();
     });
 
-    // ===== PUBLIC KNP LIVE JOB QUEUE (เลขคิว + สถานะเท่านั้น) =====
+    // ===== PUBLIC KNP LIVE JOB QUEUE + QUEUE DASHBOARD =====
     const queueList = document.getElementById('publicQueueList');
     const queueUpdated = document.getElementById('queueUpdated');
     const queueRefresh = document.getElementById('queueRefresh');
+    const queueStatusFilter = document.getElementById('queueStatusFilter');
+    const queueTotal = document.getElementById('queueTotal');
+    const queueNew = document.getElementById('queueNew');
+    const queueActive = document.getElementById('queueActive');
+    const queueDone = document.getElementById('queueDone');
     const QUEUE_API_URL = KNP_LIVE_API_URL + '?action=publicQueue';
+    let queueRows = [];
+    let queueLoading = false;
+
     function queueStatusClass(status){
       if(status==='ติดต่อแล้ว') return 's-contact';
       if(status==='เสนอราคาแล้ว') return 's-quote';
@@ -656,13 +694,36 @@
       if(status==='ยกเลิก') return 's-cancel';
       return '';
     }
-    function queueEscape(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-    let queueLoading = false;
+    function queueEscape(value){
+      return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function renderQueueDashboard(){
+      const rows = [...queueRows].sort((a,b)=>String(b.requestId||'').localeCompare(String(a.requestId||'')));
+      const isNew = r => (r.status||'คำขอใหม่') === 'คำขอใหม่';
+      const isActive = r => ['ติดต่อแล้ว','เสนอราคาแล้ว','ยืนยันงาน','กำลังดำเนินงาน'].includes(r.status);
+      const isDone = r => ['ส่งมอบงาน','ปิดงาน'].includes(r.status);
+      if(queueTotal) queueTotal.textContent=rows.length;
+      if(queueNew) queueNew.textContent=rows.filter(isNew).length;
+      if(queueActive) queueActive.textContent=rows.filter(isActive).length;
+      if(queueDone) queueDone.textContent=rows.filter(isDone).length;
+
+      const selected = queueStatusFilter ? queueStatusFilter.value : '';
+      const visible = selected ? rows.filter(r=>(r.status||'คำขอใหม่')===selected) : rows;
+      if(!visible.length){
+        queueList.innerHTML='<div class="queue-state">ไม่พบคิวงานในสถานะที่เลือก</div>';
+        return;
+      }
+      queueList.innerHTML=visible.map(row=>{
+        const status=row.status||'คำขอใหม่';
+        return `<article class="queue-row"><span class="queue-id">${queueEscape(row.requestId)}</span><span class="queue-status ${queueStatusClass(status)}">${queueEscape(status)}</span></article>`;
+      }).join('');
+    }
+
     function loadPublicQueue(){
       if(!queueList || queueLoading) return;
       queueLoading = true;
       if(queueRefresh){queueRefresh.disabled=true;queueRefresh.textContent='↻ กำลังอัปเดต…';}
-      queueList.innerHTML='<div class="queue-state">กำลังโหลดรายการคิวรับงาน…</div>';
+      if(!queueRows.length) queueList.innerHTML='<div class="queue-state">กำลังโหลดรายการคิวรับงาน…</div>';
       const callback='knpQueueCallback_'+Date.now()+'_'+Math.floor(Math.random()*100000);
       const script=document.createElement('script');
       let finished=false;
@@ -673,33 +734,32 @@
       };
       const timeout=setTimeout(()=>{
         if(finished)return;finished=true;cleanup();finish();
-        queueList.innerHTML='<div class="queue-state queue-error">ไม่สามารถโหลดคิวรับงานได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง</div>';
-        queueUpdated.textContent='ยังไม่สามารถอัปเดตข้อมูลได้';
+        if(!queueRows.length) queueList.innerHTML='<div class="queue-state queue-error">ไม่สามารถโหลดคิวรับงานได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง</div>';
+        queueUpdated.textContent='อัปเดตไม่สำเร็จ · จะแจ้งลองใหม่อัตโนมัติ';
       },15000);
       window[callback]=(result)=>{
         if(finished)return;finished=true;clearTimeout(timeout);cleanup();finish();
         if(!result||result.ok!==true||!Array.isArray(result.rows)){
-          queueList.innerHTML='<div class="queue-state queue-error">ระบบคิวรับงานยังไม่พร้อมให้บริการ</div>';
+          if(!queueRows.length) queueList.innerHTML='<div class="queue-state queue-error">ระบบคิวรับงานยังไม่พร้อมให้บริการ</div>';
           queueUpdated.textContent='ไม่สามารถอ่านข้อมูลได้';return;
         }
-        const safeRows=result.rows.filter(row=>row && row.requestId).slice(0,30);
-        if(!safeRows.length){
-          queueList.innerHTML='<div class="queue-state">ยังไม่มีรายการคิวรับงาน</div>';
-        }else{
-          queueList.innerHTML=safeRows.map(row=>`<article class="queue-row"><span class="queue-id">${queueEscape(row.requestId)}</span><span class="queue-status ${queueStatusClass(row.status)}">${queueEscape(row.status||'รอตรวจสอบ')}</span></article>`).join('');
-        }
+        queueRows=result.rows.filter(row=>row && row.requestId).slice(0,200);
+        renderQueueDashboard();
         queueUpdated.textContent='อัปเดตล่าสุด '+new Date().toLocaleString('th-TH');
       };
       script.onerror=()=>{
         if(finished)return;finished=true;clearTimeout(timeout);cleanup();finish();
-        queueList.innerHTML='<div class="queue-state queue-error">เชื่อมต่อระบบคิวรับงานไม่สำเร็จ กรุณาลองใหม่</div>';
+        if(!queueRows.length) queueList.innerHTML='<div class="queue-state queue-error">เชื่อมต่อระบบคิวรับงานไม่สำเร็จ กรุณาลองใหม่</div>';
         queueUpdated.textContent='การเชื่อมต่อล้มเหลว';
       };
       script.src=QUEUE_API_URL+'&callback='+encodeURIComponent(callback)+'&_='+Date.now();
       document.head.appendChild(script);
     }
     if(queueRefresh) queueRefresh.addEventListener('click',loadPublicQueue);
+    if(queueStatusFilter) queueStatusFilter.addEventListener('change',renderQueueDashboard);
     loadPublicQueue();
+    // Automatic refresh every 90 seconds; pause while the tab is hidden.
+    setInterval(()=>{if(!document.hidden) loadPublicQueue();},90000);
 
 </script>
 
