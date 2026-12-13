@@ -267,7 +267,7 @@
         <div class="service-pro-grid">
           <article class="service-card-pro">
             <div class="service-card-visual">
-              <img src="https://img.youtube.com/vi/BN-H_ToaXsI/hqdefault.jpg" alt="ถ่ายทอดสด (Live Streaming)" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <img src="https://img.youtube.com/vi/BN-H_ToaXsI/hqdefault.jpg" data-portfolio-index="0" alt="ถ่ายทอดสด (Live Streaming)" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
               <span class="service-card-icon" aria-hidden="true">📡</span><span class="service-number">01</span>
             </div>
             <div class="service-card-body">
@@ -280,7 +280,7 @@
           </article>
           <article class="service-card-pro">
             <div class="service-card-visual">
-              <img src="https://img.youtube.com/vi/2t3fvC4Cf9c/hqdefault.jpg" alt="ถ่ายทำวิดีโอ" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <img src="https://img.youtube.com/vi/2t3fvC4Cf9c/hqdefault.jpg" data-portfolio-index="2" alt="ถ่ายทำวิดีโอ" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
               <span class="service-card-icon" aria-hidden="true">🎥</span><span class="service-number">02</span>
             </div>
             <div class="service-card-body">
@@ -293,7 +293,7 @@
           </article>
           <article class="service-card-pro">
             <div class="service-card-visual">
-              <img src="https://img.youtube.com/vi/337eGFpePRI/hqdefault.jpg" alt="ถ่ายภาพกิจกรรม" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <img src="https://img.youtube.com/vi/337eGFpePRI/hqdefault.jpg" data-portfolio-index="1" alt="ถ่ายภาพกิจกรรม" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
               <span class="service-card-icon" aria-hidden="true">📸</span><span class="service-number">03</span>
             </div>
             <div class="service-card-body">
@@ -306,7 +306,7 @@
           </article>
           <article class="service-card-pro">
             <div class="service-card-visual">
-              <img src="https://img.youtube.com/vi/2t3fvC4Cf9c/hqdefault.jpg" alt="ตัดต่อและผลิตวิดีโอ" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <img src="https://img.youtube.com/vi/2t3fvC4Cf9c/hqdefault.jpg" data-portfolio-index="2" alt="ตัดต่อและผลิตวิดีโอ" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
               <span class="service-card-icon" aria-hidden="true">✂️</span><span class="service-number">04</span>
             </div>
             <div class="service-card-body">
@@ -319,7 +319,7 @@
           </article>
           <article class="service-card-pro">
             <div class="service-card-visual">
-              <img src="https://img.youtube.com/vi/9oQ9KZlzr80/hqdefault.jpg" alt="ออกแบบกราฟิก" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <img src="https://img.youtube.com/vi/9oQ9KZlzr80/hqdefault.jpg" data-portfolio-index="3" alt="ออกแบบกราฟิก" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
               <span class="service-card-icon" aria-hidden="true">🎨</span><span class="service-number">05</span>
             </div>
             <div class="service-card-body">
@@ -332,7 +332,7 @@
           </article>
           <article class="service-card-pro">
             <div class="service-card-visual">
-              <img src="https://img.youtube.com/vi/WBkbWjvrpmE/hqdefault.jpg" alt="สื่อสร้างสรรค์เพื่อการศึกษา" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
+              <img src="https://img.youtube.com/vi/WBkbWjvrpmE/hqdefault.jpg" data-portfolio-index="4" alt="สื่อสร้างสรรค์เพื่อการศึกษา" loading="lazy" onerror="this.src='assets/portfolio-event.svg'">
               <span class="service-card-icon" aria-hidden="true">💡</span><span class="service-number">06</span>
             </div>
             <div class="service-card-body">
@@ -490,6 +490,15 @@
       {"type": "video", "title": "สื่อการเรียนรู้", "description": "สื่อดิจิทัลและนวัตกรรมการศึกษา", "videoId": "WBkbWjvrpmE"},
       {"type": "video", "title": "ภาพมุมสูงและเบื้องหลัง", "description": "บันทึกภาพมุมสูงและเบื้องหลังการผลิต", "videoId": "R2VGqe4Ylb8"}
     ];
+
+    // ซิงก์ภาพปกการ์ดบริการกับคลิปใน portfolioItems โดยอัตโนมัติ
+    // เมื่อต้องการเปลี่ยนคลิป ให้แก้ videoId ใน portfolioItems เพียงจุดเดียว
+    document.querySelectorAll(".service-card-visual img[data-portfolio-index]").forEach(img => {
+      const item = portfolioItems[Number(img.dataset.portfolioIndex)];
+      if (item && item.type === "video" && item.videoId) {
+        img.src = `https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg`;
+      }
+    });
 
     const portfolioGrid = document.getElementById("portfolioGrid");
     const portfolioModal = document.getElementById("portfolioModal");
