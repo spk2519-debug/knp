@@ -217,6 +217,30 @@
     }
       .quote-consent { display:flex; align-items:flex-start; gap:10px; margin:12px 0; font-size:14px; line-height:1.55; color:inherit; }
     .quote-consent input { width:auto; min-width:16px; margin-top:3px; }
+
+/* ===== KNP LIVE VISITOR STATISTICS WIDGET ===== */
+.visitor-widget{position:fixed;left:18px;bottom:18px;z-index:80;font-family:'Prompt',sans-serif}
+.visitor-toggle{display:flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid #ffffff45;border-radius:999px;background:linear-gradient(120deg,#09294c,#075b91);color:#fff;box-shadow:0 8px 26px #00152c45;cursor:pointer;transition:.2s}
+.visitor-toggle:hover{transform:translateY(-3px);box-shadow:0 12px 30px #00152c55}
+.visitor-toggle-icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--orange));color:#10233c;font-size:17px}
+.visitor-toggle-label{font-size:11px;color:#c7dced;line-height:1.2;text-align:left}
+.visitor-toggle-number{display:block;font:700 17px 'Kanit',sans-serif;color:#ffd15a;letter-spacing:.5px}
+.visitor-panel{position:absolute;left:0;bottom:58px;width:min(360px,calc(100vw - 36px));padding:18px;border:1px solid #d9e6f2;border-radius:18px;background:#fff;color:#142b45;box-shadow:0 18px 55px #061a3340;display:none}
+.visitor-panel.is-open{display:block;animation:visitorIn .2s ease-out}
+@keyframes visitorIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.visitor-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:5px}
+.visitor-panel-head h3{font:600 19px 'Kanit',sans-serif;color:#0a2a4c;margin:0}
+.visitor-panel-close{width:30px;height:30px;border:0;border-radius:50%;background:#edf3f8;color:#24415d;font-size:20px;cursor:pointer}
+.visitor-panel-sub{font-size:11px;color:#71849a;margin-bottom:14px}
+.visitor-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.visitor-stat{padding:12px;border:1px solid #e2ebf4;border-radius:12px;background:#f7faff}
+.visitor-stat strong{display:block;font:700 25px/1.2 'Kanit',sans-serif;color:#0a3a66}
+.visitor-stat span{display:block;margin-top:4px;font-size:11px;color:#71849a}
+.visitor-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20b56b;margin-right:5px;box-shadow:0 0 0 4px #20b56b1c}
+.visitor-panel-foot{margin-top:12px;padding-top:10px;border-top:1px solid #edf1f5;font-size:10px;color:#8191a3;line-height:1.5}
+.visitor-refresh{border:0;background:none;color:#0876b9;font:600 11px 'Prompt',sans-serif;cursor:pointer;padding:4px}
+@media(max-width:650px){.visitor-widget{left:10px;bottom:10px}.visitor-toggle{padding:8px 11px}.visitor-toggle-icon{width:29px;height:29px}.visitor-panel{bottom:54px}}
+
 </style>
 </head>
 <body>
@@ -436,6 +460,25 @@
 
   <footer><div class="container"><div><strong>KNP LIVE STREAM</strong><br>สร้างสื่อออนไลน์ สไตล์ครูณัฐพล</div><div>© <span id="year"></span> KNP LIVE STREAM. All rights reserved.</div></div></footer>
   <a class="backtop" href="#home" aria-label="กลับขึ้นด้านบน">↑</a>
+  <!-- KNP LIVE Visitor Statistics -->
+  <div class="visitor-widget" id="visitorWidget">
+    <button class="visitor-toggle" id="visitorToggle" type="button" aria-expanded="false" aria-controls="visitorPanel">
+      <span class="visitor-toggle-icon" aria-hidden="true">▥</span>
+      <span class="visitor-toggle-label">สถิติผู้เข้าชมเว็บไซต์<span class="visitor-toggle-number" id="visitorTotalMini">กำลังโหลด…</span></span>
+    </button>
+    <section class="visitor-panel" id="visitorPanel" aria-label="สถิติผู้เข้าชมเว็บไซต์" aria-hidden="true">
+      <div class="visitor-panel-head"><h3>สถิติผู้เข้าชม KNP LIVE</h3><button class="visitor-panel-close" id="visitorClose" type="button" aria-label="ปิด">×</button></div>
+      <div class="visitor-panel-sub"><span class="visitor-live-dot"></span>ข้อมูลจากระบบนับสถิติของเว็บไซต์ <button class="visitor-refresh" id="visitorRefresh" type="button">↻ รีเฟรช</button></div>
+      <div class="visitor-stat-grid">
+        <div class="visitor-stat"><strong id="visitorAll">—</strong><span>การเข้าชมทั้งหมด</span></div>
+        <div class="visitor-stat"><strong id="visitorUnique">—</strong><span>ผู้เข้าชมไม่ซ้ำ</span></div>
+        <div class="visitor-stat"><strong id="visitorToday">—</strong><span>เข้าชมวันนี้</span></div>
+        <div class="visitor-stat"><strong id="visitorMonth">—</strong><span>เข้าชมเดือนนี้</span></div>
+      </div>
+      <div class="visitor-panel-foot" id="visitorUpdated">กำลังเชื่อมต่อข้อมูล…<br>นับจากวันที่เปิดใช้ระบบสถิติ</div>
+    </section>
+  </div>
+
       <div class="quote-modal" id="quoteModal" aria-hidden="true">
       <div class="quote-backdrop" data-close-quote></div>
       <div class="quote-dialog" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
@@ -602,6 +645,55 @@
     // ===== KNP LIVE CLOUD REQUEST API =====
     // หลัง Deploy Google Apps Script ให้นำ Web App URL มาใส่แทนข้อความนี้
     const KNP_LIVE_API_URL = "https://script.google.com/macros/s/AKfycbwnAF0OLWWx5kbeox1Aer9zi1K0lH8xFtImi8HMC_1WPfiWMXIDApvMzKJ3etXUhb7a/exec";
+
+    // ===== KNP LIVE VISITOR STATISTICS =====
+    // The shared count is stored in the VisitorStats sheet by the Apps Script backend.
+    const VISITOR_API_URL = KNP_LIVE_API_URL + '?action=visitorStats';
+    const visitorPanel = document.getElementById('visitorPanel');
+    const visitorToggle = document.getElementById('visitorToggle');
+    const visitorClose = document.getElementById('visitorClose');
+    const visitorRefresh = document.getElementById('visitorRefresh');
+    const visitorFmt = n => Number(n || 0).toLocaleString('th-TH');
+    function toggleVisitorPanel(force){
+      const open = typeof force === 'boolean' ? force : !visitorPanel.classList.contains('is-open');
+      visitorPanel.classList.toggle('is-open',open);
+      visitorPanel.setAttribute('aria-hidden',String(!open));
+      visitorToggle.setAttribute('aria-expanded',String(open));
+    }
+    visitorToggle.addEventListener('click',()=>toggleVisitorPanel());
+    visitorClose.addEventListener('click',()=>toggleVisitorPanel(false));
+    function loadVisitorStats(trackVisit){
+      const callback='knpVisitorCallback_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+      const script=document.createElement('script');let finished=false;
+      const cleanup=()=>{try{delete window[callback]}catch(_){window[callback]=undefined}script.remove();};
+      const timeout=setTimeout(()=>{if(finished)return;finished=true;cleanup();document.getElementById('visitorUpdated').textContent='ยังเชื่อมต่อสถิติไม่ได้ กรุณาลองใหม่';},12000);
+      window[callback]=(data)=>{
+        if(finished)return;finished=true;clearTimeout(timeout);cleanup();
+        if(!data||data.ok!==true||!data.stats){document.getElementById('visitorUpdated').textContent='ระบบสถิติยังไม่พร้อมใช้งาน';return;}
+        const v=data.stats;
+        document.getElementById('visitorTotalMini').textContent=visitorFmt(v.totalViews)+' ครั้ง';
+        document.getElementById('visitorAll').textContent=visitorFmt(v.totalViews);
+        document.getElementById('visitorUnique').textContent=visitorFmt(v.uniqueVisitors);
+        document.getElementById('visitorToday').textContent=visitorFmt(v.todayViews);
+        document.getElementById('visitorMonth').textContent=visitorFmt(v.monthViews);
+        document.getElementById('visitorUpdated').textContent='อัปเดตล่าสุด '+new Date().toLocaleString('th-TH')+' · เริ่มนับตั้งแต่เปิดใช้ระบบ';
+      };
+      script.onerror=()=>{if(finished)return;finished=true;clearTimeout(timeout);cleanup();document.getElementById('visitorUpdated').textContent='เชื่อมต่อระบบสถิติไม่สำเร็จ';};
+      let query='&callback='+encodeURIComponent(callback);
+      if(trackVisit){
+        let visitorId=localStorage.getItem('knp_live_visitor_id');
+        if(!visitorId){visitorId=(crypto.randomUUID?crypto.randomUUID():('knp-'+Date.now()+'-'+Math.random().toString(36).slice(2)));localStorage.setItem('knp_live_visitor_id',visitorId);}
+        let sessionId=sessionStorage.getItem('knp_live_session_id');
+        if(!sessionId){sessionId=(crypto.randomUUID?crypto.randomUUID():('session-'+Date.now()+'-'+Math.random().toString(36).slice(2)));sessionStorage.setItem('knp_live_session_id',sessionId);}
+        query+='&mode=track&visitorId='+encodeURIComponent(visitorId)+'&sessionId='+encodeURIComponent(sessionId)+'&path='+encodeURIComponent(location.pathname);
+      }
+      script.src=VISITOR_API_URL+query+'&_='+Date.now();document.head.appendChild(script);
+    }
+    if(!sessionStorage.getItem('knp_live_stats_tracked')){
+      sessionStorage.setItem('knp_live_stats_tracked','1');loadVisitorStats(true);
+    }else{loadVisitorStats(false);}
+    visitorRefresh.addEventListener('click',()=>loadVisitorStats(false));
+
 
     quoteForm.addEventListener("submit", async event => {
       event.preventDefault();
